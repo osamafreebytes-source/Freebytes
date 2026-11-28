@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Bytes | فري بايتس - طنطا</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#0a0a0a;color:#fff}
+header{background:#000;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #facc15}
+.logo{font-weight:900;font-size:20px;color:#facc15;line-height:1}
+.logo span{color:#fff;font-size:11px;display:block}
+nav{display:flex;gap:10px;font-size:13px}
+nav a{color:#fff;text-decoration:none}
+nav a.active{color:#facc15;border-bottom:2px solid #facc15}
+.hero{background:linear-gradient(90deg,#facc15 0%,#facc15 35%,#000 35%,#000 100%);display:flex;align-items:center;padding:25px 15px;gap:15px}
+.heroImg{width:45%;border-radius:10px}
+.heroText{flex:1}
+.heroText h1{font-size:20px;line-height:1.5}
+.heroText p{font-size:12px;color:#ddd;margin:8px 0;line-height:1.6}
+.heroBtn{background:#facc15;border:0;padding:9px 18px;border-radius:20px;font-weight:900;cursor:pointer}
+.section{padding:20px 12px;text-align:center}
+.section h2{color:#facc15;font-size:22px}
+.section p{color:#bbb;font-size:13px;margin:6px 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{flex-direction:column;background:#000;text-align:center}.heroImg{width:100%}}
+.card{background:#111;border:1px solid #facc15;border-radius:12px;overflow:hidden;position:relative}
+.badge{position:absolute;top:8px;right:8px;background:#facc15;color:#000;font-size:11px;font-weight:900;padding:4px 8px;border-radius:10px}
+.card img{width:100%;height:140px;object-fit:cover}
+.cardBody{padding:12px}
+.cardBody h3{font-size:15px}
+.cardBody p{font-size:11px;color:#aaa;line-height:1.6;margin:6px 0}
+.price{color:#facc15;font-weight:900;font-size:19px}
+.price small{color:#888;font-size:11px;display:block}
+.waBtn{background:#facc15;color:#000;border:0;padding:9px;width:100%;border-radius:20px;font-weight:900;margin-top:8px;cursor:pointer}
+.waBtn:disabled{background:#444;color:#888;cursor:not-allowed}
+.addBtn{background:#222;color:#facc15;border:1px solid #facc15;padding:8px;width:100%;border-radius:20px;font-weight:800;margin-top:6px;cursor:pointer}
+.addBtn:disabled{background:#222;color:#666;border-color:#444;cursor:not-allowed}
+.delBtn{background:#ff3b30;color:#fff;border:0;padding:7px;width:100%;border-radius:20px;margin-top:6px;cursor:pointer}
+.feats{background:#facc15;color:#000;display:flex;gap:8px;padding:12px;text-align:center}
+.feat{flex:1;font-size:12px;font-weight:800;line-height:1.6}
+.feat span{font-size:11px;font-weight:400;display:block}
+footer{background:#000;padding:20px 15px;display:flex;justify-content:space-between;gap:15px;text-align:right;font-size:12px;line-height:1.9;border-top:2px solid #facc15}
+footer h4{color:#facc15}
+footer a{color:#facc15;text-decoration:none}
+.btn{background:#facc15;color:#000;border:0;padding:13px;border-radius:10px;font-weight:900;width:100%;margin-top:10px;cursor:pointer}
+input,select,textarea{width:100%;padding:13px;margin:5px 0;border:1px solid #333;border-radius:10px;background:#111;color:#fff}
+#cartBox{position:fixed;bottom:0;left:0;right:0;background:#fff;color:#000;padding:15px;border-radius:20px 20px 0 0;display:none;max-height:88vh;overflow:auto;z-index:20}
+.waFloat{position:fixed;bottom:20px;left:15px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;z-index:30}
+.adminFloat{position:fixed;bottom:90px;right:10px;background:#111;color:#facc15;border:1px solid #333;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;z-index:40;opacity:0.5}
+.adminSection{background:#111;margin:15px;border:2px solid #facc15;border-radius:15px;padding:15px;display:none}
+.uploadBox{border:2px dashed #facc15;background:#1a1a00;text-align:center;padding:18px;border-radius:15px;margin:8px 0;display:block;cursor:pointer;color:#fff}
+#previewImg{width:100%;height:160px;object-fit:cover;border-radius:12px;display:none;margin-top:10px}
+.qtyRow{display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13px}
+.qtyBadge{font-weight:900}
+.availOk{color:#22c55e} .availNo{color:#ff3b30}
+.qtyBtns{display:flex;gap:6px;margin-top:6px}
+.qtyBtns button{flex:1;padding:7px;border:0;border-radius:10px;font-weight:900;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Free Bytes<span>فري بايتس</span></div>
+<nav><a href="#" class="active">الرئيسية</a><a href="#products">المنتجات</a><a href="https://wa.me/201143533530">تواصل معنا</a></nav>
+<button onclick="openCart()" style="background:#facc15;border:0;padding:8px 12px;border-radius:20px;font-weight:900;cursor:pointer">🛒 (<span id="cartCount">0</span>)</button>
+</header>
+<div class="hero">
+<img class="heroImg" src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700">
+<div class="heroText">
+<h1>للابتوبات Workstation استيراد</h1>
+<p>ضمان شهر من تاريخ الشراء - توصيل لجميع المحافظات 250 ج - الدفع عند الاستلام أو فودافون كاش أو انستا باي</p>
+<a href="#products"><button class="heroBtn">← تسوق الآن</button></a>
+</div>
+</div>
+<div class="section" id="products">
+<h2>الأكثر مبيعاً - أجهزة Workstation</h2>
+<p>أكبر تشكيلة معتمدة من لابتوبات 【entity-Dell¦canonical_name=Dell】 Precision Workstation - 【entity-HP¦canonical_name=HP】 - 【entity-Lenovo¦canonical_name=Lenovo】 - حالة ممتازة وضمان معتمد</p>
+<div style="margin-bottom:12px;display:flex;gap:6px"><input id="search" placeholder="🔍 ابحث باسم اللاب..." oninput="render()" style="margin:0"><select id="filterAvail" onchange="render()" style="width:150px;margin:0"><option value="الكل">الكل</option><option value="متوفر">متوفر بس</option><option value="غير متوفر">غير متوفر بس</option></select></div>
+<div class="grid" id="grid"></div>
+</div>
+<div class="feats">
+<div class="feat">💰 الدفع عند الاستلام<span>أو فودافون كاش أو انستا باي - 01143533530</span></div>
+<div class="feat">🚚 توصيل لجميع المحافظات<span>شحن 250 ج لأي محافظة</span></div>
+<div class="feat">🛡️ ضمان شهر<span>ضمان شهر من تاريخ الشراء</span></div>
+</div>
+<div class="adminSection" id="admin">
+<h2 style="color:#facc15">⚙️ لوحة الأدمن</h2>
+<input id="adminPass" type="password" placeholder="اكتب الباسورد">
+<button class="btn" onclick="checkPass()">دخول ✅</button>
+<div id="addPart" style="display:none">
+<input id="pName" placeholder="اسم اللاب - مثال: 【entity-Dell¦canonical_name=Dell】 Precision 5690">
+<input id="pDesc" placeholder="المواصفات - مثال: 14 | Ultra 9 | 32GB RAM | RTX 2000 Ada">
+<input id="pPrice" type="number" placeholder="السعر - مثال: 70000">
+<input id="pOldPrice" type="number" placeholder="السعر القديم قبل الخصم - اختياري">
+<input id="pQty" type="number" placeholder="الكمية - موجود منه كام قطعة؟ مثال: 5">
+<select id="pAvail"><option value="متوفر">✅ متوفر</option><option value="غير متوفر">❌ غير متوفر</option></select>
+<label class="uploadBox" for="pImgFile"><b>📷 دوس هنا واختار صورة اللاب من موبايلك</b><span>هيفتح الاستوديو على طول - مش لينك</span><img id="previewImg"></label>
+<input type="file" id="pImgFile" accept="image/*" style="display:none" onchange="readImage(this)">
+<button class="btn" onclick="addProduct()">إضافة اللاب للموقع ✅</button>
+</div>
+</div>
+<footer>
+<div><h4>تواصل معنا</h4>📍 العنوان: طنطا - مدخل كفر عصام من السريع<br>📞 01143533530<br><a href="https://wa.me/201143533530">wa.me/201143533530</a></div>
+<div><h4>روابط سريعة</h4>الرئيسية<br>المنتجات<br>العروض<br>تواصل معنا</div>
+<div><h4>فري بايتس - Free Bytes</h4>متجر متخصص في بيع لابتوبات Workstation<br>المستوردة بحالة ممتازة<br>📍 طنطا - مدخل كفر عصام من السريع</div>
+</footer>
+<p style="text-align:center;font-size:11px;color:#777;padding:10px">© 2026 Free Bytes - جميع الحقوق محفوظة</p>
+<a class="waFloat" href="https://wa.me/201143533530?text=ازيك عايز اسأل على لاب">💬</a>
+<div class="adminFloat" onclick="openAdmin()">⚙️</div>
+<div id="cartBox">
+<h3>🛒 سلتك</h3>
+<div id="cartItems" style="margin:10px 0;line-height:1.9"></div>
+<input id="name" placeholder="اسمك بالكامل" style="background:#fff;color:#000">
+<input id="phone" placeholder="رقم موبايلك" style="background:#fff;color:#000">
+<textarea id="address" placeholder="عنوانك بالتفصيل" rows="3" style="background:#fff;color:#000"></textarea>
+<select id="pay" style="background:#fff;color:#000"><option>الدفع عند الاستلام</option><option>فودافون كاش - 01143533530</option><option>انستا باي - 01143533530</option></select>
+<button class="btn" onclick="checkout()">تأكيد الطلب على واتساب ✅</button>
+<button class="btn" style="background:#eee" onclick="closeCart()">قفل</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBJoYDql2AwUkbmz2hP9IrPve7WsKtdfw0",
+  authDomain: "freebytes-7e8b9.firebaseapp.com",
+  databaseURL: "https://freebytes-7e8b9-default-rtdb.firebaseio.com",
+  projectId: "freebytes-7e8b9",
+  storageBucket: "freebytes-7e8b9.firebasestorage.app",
+  messagingSenderId: "915669551811",
+  appId: "1:915669551811:web:519b9b8f49fa6c10833076",
+  measurementId: "G-E51Y4GZP8K"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const ref = db.ref('products');
+
+let products = {}; // key -> product
+let cart=[];let isAdmin=false;let uploadedImg="";
+
+let defaultProducts=[
+{name:"Dell Precision 5690",desc:"14 | Ultra 9 | 32GB RAM | RTX 2000 Ada",price:70000,old:75000,badge:"الأكثر طلباً",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",qty:5,avail:"متوفر"},
+{name:"Dell Precision 5690",desc:"16 | Ultra 9 | 64GB RAM | RTX 2000 Ada",price:110000,old:115000,badge:"الأعلى أداء",img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600",qty:3,avail:"متوفر"},
+{name:"Dell Precision 7770",desc:"17.3 | i5 12600HX | 32GB RAM | RTX A3000 12GB",price:52000,old:58000,badge:"الأفضل قيمة",img:"https://images.unsplash.com/photo-1544731612-bb96d98ee0bf?w=600",qty:2,avail:"متوفر"}
+];
+
+// أول مرة بس: لو الداتابيز فاضية حط ال 3 لابات الافتراضيين
+ref.once('value', snap=>{
+  if(!snap.exists()){
+    defaultProducts.forEach(p=> ref.push(p));
+  }
+});
+
+ref.on('value', snap=>{
+  products = snap.val() || {};
+  render();
+});
+
+function openAdmin(){document.getElementById("admin").style.display="block";document.getElementById("admin").scrollIntoView({behavior:"smooth"});}
+function render(){
+let grid=document.getElementById("grid");grid.innerHTML="";
+let search=(document.getElementById("search")?.value||"").toLowerCase();
+let fAvail=document.getElementById("filterAvail")?.value||"الكل";
+Object.keys(products).forEach(key=>{
+let p=products[key];
+if(search && !p.name.toLowerCase().includes(search)) return;
+if(fAvail!=="الكل" && (p.avail||"متوفر")!==fAvail) return;
+let qty = p.qty ?? 0;
+let avail = p.avail || "متوفر";
+let isOk = avail==="متوفر" && qty>0;
+let availText = !isOk ? "❌ غير متوفر" : "✅ متوفر";
+grid.innerHTML+=`<div class="card"><span class="badge">${p.badge||"جديد"}</span><img src="${p.img}"><div class="cardBody"><h3>${p.name}</h3><p>${p.desc}</p>
+<div class="qtyRow"><span class="qtyBadge">📦 الكمية: ${qty} قطعة</span><span class="${isOk?'availOk':'availNo'}">${availText}</span></div>
+<div class="price">${Number(p.price).toLocaleString()} جنيه<small>${p.old?`السعر القديم ${Number(p.old).toLocaleString()} جنيه`:""}</small></div>
+<button class="waBtn" ${!isOk?'disabled':''} onclick="orderOne('${key}')">${!isOk?'غير متوفر حاليا ❌':'طلب عبر واتساب 📲 01143533530'}</button>
+<button class="addBtn" ${!isOk?'disabled':''} onclick="add('${key}')">أضف للسلة 🛒</button>
+${isAdmin?`<div class="qtyBtns"><button style="background:#f59e0b" onclick="changeQty('${key}',-1)">- نقص</button><button style="background:#22c55e;color:#fff" onclick="changeQty('${key}',1)">+ زود</button><button style="background:#3b82f6;color:#fff" onclick="toggleAvail('${key}')">تغيير الحالة</button></div><button class="delBtn" onclick="delProduct('${key}')">حذف ❌</button>`:""}</div></div>`;
+});
+if(!grid.innerHTML) grid.innerHTML="<p style='grid-column:1/-1'>مفيش نتائج...</p>";
+}
+function readImage(input){
+let file=input.files[0];if(!file)return;
+let reader=new FileReader();
+reader.onload=function(e){
+let img=new Image();
+img.onload=function(){
+let canvas=document.createElement("canvas");let w=600;let h=(img.height*600)/img.width;canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);
+uploadedImg=canvas.toDataURL("image/jpeg",0.75);
+let prev=document.getElementById("previewImg");prev.src=uploadedImg;prev.style.display="block";
+};img.src=e.target.result;};reader.readAsDataURL(file);
+}
+function add(key){cart.push(products[key]);document.getElementById("cartCount").innerText=cart.length;alert("تمت الإضافة ✅");}
+function orderOne(key){
+let p=products[key];
+window.open("https://wa.me/201143533530?text="+encodeURIComponent("عايز أطلب: "+p.name+" - "+p.desc+" - السعر: "+p.price+" جنيه - الكمية المتاحة: "+(p.qty??0)+" - الحالة: "+(p.avail||"متوفر")));
+}
+function delProduct(key){if(confirm("متأكد تحذف؟")) ref.child(key).remove();}
+function changeQty(key, delta){
+let cur = products[key].qty || 0;
+let n = Math.max(0, cur+delta);
+ref.child(key).update({qty:n, avail: n===0 ? "غير متوفر" : products[key].avail});
+}
+function toggleAvail(key){
+let cur = products[key].avail || "متوفر";
+ref.child(key).update({avail: cur==="متوفر" ? "غير متوفر" : "متوفر"});
+}
+function openCart(){
+let h="";let total=0;cart.forEach(p=>{h+=`<p>${p.name} - ${p.price} ج</p>`;total+=p.price;});
+if(!cart.length)h="السلة فاضية";
+document.getElementById("cartItems").innerHTML=h+`<b>الإجمالي: ${total} ج + شحن 250 ج</b>`;document.getElementById("cartBox").style.display="block";
+}
+function closeCart(){document.getElementById("cartBox").style.display="none";}
+function checkPass(){
+let p=document.getElementById("adminPass").value;
+if(p==="Free180"){isAdmin=true;render();document.getElementById("addPart").style.display="block";alert("أهلا يا أدمن ✅");}else{alert("الباسورد غلط");}
+}
+function addProduct(){
+let n=document.getElementById("pName").value;let d=document.getElementById("pDesc").value;let pr=document.getElementById("pPrice").value;let old=document.getElementById("pOldPrice").value;
+let qty=parseInt(document.getElementById("pQty").value) || 0;
+let avail=document.getElementById("pAvail").value;
+if(!n||!pr){alert("اكتب اسم اللاب والسعر");return;}
+if(!uploadedImg){alert("اختار صورة من موبايلك الأول 📷");return;}
+ref.push({name:n,desc:d,price:Number(pr),old:old?Number(old):"",badge:"جديد",img:uploadedImg,qty:qty,avail:avail,time:Date.now()});
+document.getElementById("pName").value="";document.getElementById("pDesc").value="";document.getElementById("pPrice").value="";document.getElementById("pOldPrice").value="";document.getElementById("pQty").value="";uploadedImg="";document.getElementById("previewImg").style.display="none";
+alert("تمت إضافة اللاب ✅ - الكمية: "+qty+" - "+avail);
+}
+function checkout(){
+let n=document.getElementById("name").value;let ph=document.getElementById("phone").value;let ad=document.getElementById("address").value;let pay=document.getElementById("pay").value;
+if(!n||!ph||!ad){alert("اكتب اسمك ورقمك وعنوانك");return;}
+if(!cart.length){alert("السلة فاضية");return;}
+let total=0;let txt="طلب جديد من Free Bytes%0A%0Aالاسم: "+n+"%0Aالموبايل: "+ph+"%0Aالعنوان: "+ad+"%0Aالدفع: "+pay+"%0A%0Aالأجهزة:%0A";
+cart.forEach(p=>{txt+=p.name+" - "+p.price+" ج%0A";total+=p.price;});
+txt+="%0Aالإجمالي: "+total+" ج + شحن 250 ج";
+window.open("https://wa.me/201143533530?text="+txt);
+}
+</script>
+</body>
+</html>
