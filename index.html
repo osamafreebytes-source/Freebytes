@@ -291,11 +291,21 @@ function filterBrand(brand, btn){
 }
 
 // راقب الأدمن و حط الزرار أول ما يتفتح
-// زرار تجريبي ثابت هيظهر في كل الموقع
+// زرار الزوار - بيظهر في الأدمن بس
 setTimeout(()=>{
   if(document.getElementById('visitors-count')) return;
-  document.body.insertAdjacentHTML('beforeend', '<div id="visitors-box" style="position:fixed;bottom:80px;left:10px;z-index:99999;background:#111;padding:10px;border-radius:12px;border:2px solid #ffcc00;text-align:center;"><button onclick="showVisitors()" style="padding:10px 15px;background:#ffcc00;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer;">👀 عدد اللي دخلوا</button><p id="visitors-count" style="font-size:16px;font-weight:bold;margin:5px 0 0;color:#fff;">دوس عشان تعرف</p></div>');
+  document.body.insertAdjacentHTML('beforeend', '<div id="visitors-box" style="display:none;position:fixed;bottom:80px;left:10px;z-index:99999;background:#111;padding:10px;border-radius:12px;border:2px solid #ffcc00;text-align:center;"><button onclick="showVisitors()" style="padding:10px 15px;background:#ffcc00;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer;">👀 عدد اللي دخلوا</button><p id="visitors-count" style="font-size:16px;font-weight:bold;margin:5px 0 0;color:#fff;">دوس عشان تعرف</p></div>');
 }, 2000);
+
+setInterval(()=>{
+  let box = document.getElementById('visitors-box');
+  if(!box) return;
+  let isAdminOpen = false;
+  document.querySelectorAll('div').forEach(d=>{
+    if(d.innerText && d.innerText.includes('لوحة الأدمن') && d.offsetParent !== null) isAdminOpen = true;
+  });
+  box.style.display = isAdminOpen ? 'block' : 'none';
+}, 1000);
 </script>
 </body>
 </html>
