@@ -300,15 +300,27 @@ setTimeout(()=>{
 setInterval(()=>{
   let box = document.getElementById('visitors-box');
   if(!box) return;
-  // هل لوحة الأدمن مفتوحة؟
   let adminOpen = document.body.innerText.includes('لوحة الأدمن');
-  // هل لسه خانة الباسورد ظاهرة؟ لو ظاهرة يبقى لسه مدخلتش
-  let pwd = document.querySelector('input[type="password"]');
-  let stillNeedPassword = pwd && pwd.offsetParent !== null;
-  // اظهر الزرار بس لو الأدمن مفتوح + الباسورد اتكتب واختفى
-  let isLoggedIn = adminOpen && !stillNeedPassword;
-  box.style.display = isLoggedIn ? 'block' : 'none';
+  box.style.display = adminOpen ? 'block' : 'none';
 }, 1000);
 </script>
+  <script>
+// إصلاح أخير - الزرار يظهر على طول، بس بيطلب باسورد الأدمن
+function showVisitors(){
+  let pass = prompt('اكتب باسورد الأدمن عشان تشوف عدد الزوار:');
+  if(pass !== 'Free180'){
+    alert('الباسورد غلط ❌');
+    return;
+  }
+  document.getElementById('visitors-count').innerText = 'جاري التحميل...';
+  db.ref('visits').once('value', snap => {
+    document.getElementById('visitors-count').innerText = 'عدد الزوار: ' + (snap.val() || 0);
+  });
+}
+setInterval(()=>{
+  let box = document.getElementById('visitors-box');
+  if(box) box.style.display = 'block';
+}, 1000);
+  </script>
 </body>
 </html>
