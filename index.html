@@ -95,7 +95,7 @@ input,select,textarea{width:100%;padding:13px;margin:5px 0;border:1px solid #333
 <input id="pQty" type="number" placeholder="الكمية - موجود منه كام قطعة؟ مثال: 5">
 <select id="pAvail"><option value="متوفر">✅ متوفر</option><option value="غير متوفر">❌ غير متوفر</option></select>
 <label class="uploadBox" for="pImgFile"><b>📷 دوس هنا واختار صورة اللاب من موبايلك</b><span>هيفتح الاستوديو على طول - مش لينك</span><img id="previewImg"></label>
-<input type="file" id="pImgFile" accept="image/*" style="display:none" onchange="readImage(this)">
+<input type="file" id="pImgFile" accept="image/*" multiple onchange="readImage(this)">
 <button class="btn" onclick="addProduct()">إضافة اللاب للموقع ✅</button>
 </div>
 </div>
