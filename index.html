@@ -291,17 +291,11 @@ function filterBrand(brand, btn){
 }
 
 // راقب الأدمن و حط الزرار أول ما يتفتح
-function addVisitorsBtn(){
+// زرار تجريبي ثابت هيظهر في كل الموقع
+setTimeout(()=>{
   if(document.getElementById('visitors-count')) return;
-  let allDivs = document.querySelectorAll('div');
-  for(let d of allDivs){
-    if(d.innerText && d.innerText.includes('اضافة') && d.offsetParent !== null){
-      d.insertAdjacentHTML('afterbegin', '<div style="background:#111;padding:15px;border-radius:12px;text-align:center;margin:15px 0;border:1px solid #333;"><button onclick="showVisitors()" style="padding:12px 20px;background:#ffcc00;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px;">👀 عدد اللي دخلوا الموقع</button><p id="visitors-count" style="font-size:22px;font-weight:bold;margin-top:10px;color:#fff;">دوس على الزرار عشان تعرف العدد</p></div>');
-      break;
-    }
-  }
-}
-setInterval(addVisitorsBtn, 1000);
+  document.body.insertAdjacentHTML('beforeend', '<div id="visitors-box" style="position:fixed;bottom:80px;left:10px;z-index:99999;background:#111;padding:10px;border-radius:12px;border:2px solid #ffcc00;text-align:center;"><button onclick="showVisitors()" style="padding:10px 15px;background:#ffcc00;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer;">👀 عدد اللي دخلوا</button><p id="visitors-count" style="font-size:16px;font-weight:bold;margin:5px 0 0;color:#fff;">دوس عشان تعرف</p></div>');
+}, 2000);
 </script>
 </body>
 </html>
