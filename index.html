@@ -169,7 +169,7 @@ let qty = p.qty ?? 0;
 let avail = p.avail || "متوفر";
 let isOk = avail==="متوفر" && qty>0;
 let availText = !isOk ? "❌ غير متوفر" : "✅ متوفر";
-grid.innerHTML+=`<div class="card"><span class="badge">${p.badge||"جديد"}</span><div style="display:flex;overflow-x:auto">${(p.imgs||[p.img]).map(im=>`<img src="${im}" style="min-width:100%;cursor:pointer" onclick="window.open('${im}')">`).join('')}</div><div class="cardBody"><h3>${p.name}</h3><p>${p.desc}</p>
+grid.innerHTML+=`<div class="card"><span class="badge">${p.badge||"جديد"}</span><div style="display:flex;overflow-x:auto">${(p.imgs||[p.img]).map(im=>`<img src="${im}" style="min-width:100%;cursor:pointer" onclick="openImg('${im}')">`).join('')}</div><div class="cardBody"><h3>${p.name}</h3><p>${p.desc}</p>
 <div class="qtyRow"><span class="qtyBadge">📦 الكمية: ${qty} قطعة</span><span class="${isOk?'availOk':'availNo'}">${availText}</span></div>
 <div class="price">${Number(p.price).toLocaleString()} جنيه<small>${p.old?`السعر القديم ${Number(p.old).toLocaleString()} جنيه`:""}</small></div>
 <button class="waBtn" ${!isOk?'disabled':''} onclick="orderOne('${key}')">${!isOk?'غير متوفر حاليا ❌':'طلب عبر واتساب 📲 01143533530'}</button>
@@ -245,6 +245,7 @@ cart.forEach(p=>{txt+=p.name+" - "+p.price+" ج%0A";total+=p.price;});
 txt+="%0Aالإجمالي: "+total+" ج + شحن 250 ج";
 window.open("https://wa.me/201143533530?text="+txt);
 }
+  function openImg(src){let b=document.getElementById('lightbox');if(!b){b=document.createElement('div');b.id='lightbox';b.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:999;display:flex;align-items:center;justify-content:center';b.onclick=()=>b.style.display='none';b.innerHTML='<img id="lightImg" style="max-width:95%;max-height:90%;border-radius:10px">';document.body.appendChild(b);}document.getElementById('lightImg').src=src;b.style.display='flex';}
 </script>
 </body>
 </html>
