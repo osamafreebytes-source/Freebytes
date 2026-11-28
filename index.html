@@ -290,16 +290,18 @@ function filterBrand(brand, btn){
   });
 }
 
-// حط الزرار جوه الأدمن لوحده
-setTimeout(()=>{
-  let adminBox = document.body.innerHTML.includes('isAdmin') ? document.querySelector('div') : null;
+// راقب الأدمن و حط الزرار أول ما يتفتح
+function addVisitorsBtn(){
+  if(document.getElementById('visitors-count')) return;
   let allDivs = document.querySelectorAll('div');
-  allDivs.forEach(d=>{
-    if(d.innerText && d.innerText.includes('اضافة') && !document.getElementById('visitors-count')){
+  for(let d of allDivs){
+    if(d.innerText && d.innerText.includes('اضافة') && d.offsetParent !== null){
       d.insertAdjacentHTML('afterbegin', '<div style="background:#111;padding:15px;border-radius:12px;text-align:center;margin:15px 0;border:1px solid #333;"><button onclick="showVisitors()" style="padding:12px 20px;background:#ffcc00;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px;">👀 عدد اللي دخلوا الموقع</button><p id="visitors-count" style="font-size:22px;font-weight:bold;margin-top:10px;color:#fff;">دوس على الزرار عشان تعرف العدد</p></div>');
+      break;
     }
-  });
-}, 1000);
+  }
+}
+setInterval(addVisitorsBtn, 1000);
 </script>
 </body>
 </html>
