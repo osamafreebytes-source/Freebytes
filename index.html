@@ -157,6 +157,8 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 const ref = db.ref('products');
+  let visitRef = db.ref('visits');
+visitRef.transaction(c => (c || 0) + 1);
 
 let products = {}; // key -> product
 let cart=[];let isAdmin=false;let uploadedImgs=[];let uploadedImg=""
@@ -281,6 +283,23 @@ function filterBrand(brand, btn){
   document.querySelectorAll('.brand-btn').forEach(function(b){ b.classList.remove('active'); });
   if(btn) btn.classList.add('active');
   }
+  function showVisitors(){
+  document.getElementById('visitors-count').innerText = 'جاري التحميل...';
+  db.ref('visits').once('value', snap => {
+    document.getElementById('visitors-count').innerText = 'عدد الزوار: ' + (snap.val() || 0);
+  });
+}
+
+// حط الزرار جوه الأدمن لوحده
+setTimeout(()=>{
+  let adminBox = document.body.innerHTML.includes('isAdmin') ? document.querySelector('div') : null;
+  let allDivs = document.querySelectorAll('div');
+  allDivs.forEach(d=>{
+    if(d.innerText && d.innerText.includes('اضافة') && !document.getElementById('visitors-count')){
+      d.insertAdjacentHTML('afterbegin', '<div style="background:#111;padding:15px;border-radius:12px;text-align:center;margin:15px 0;border:1px solid #333;"><button onclick="showVisitors()" style="padding:12px 20px;background:#ffcc00;color:#000;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:16px;">👀 عدد اللي دخلوا الموقع</button><p id="visitors-count" style="font-size:22px;font-weight:bold;margin-top:10px;color:#fff;">دوس على الزرار عشان تعرف العدد</p></div>');
+    }
+  });
+}, 1000);
 </script>
 </body>
 </html>
