@@ -75,7 +75,20 @@ input,select,textarea{width:100%;padding:13px;margin:5px 0;border:1px solid #333
 <div class="section" id="products">
 <h2>الأكثر مبيعاً - أجهزة Workstation</h2>
 <p>أكبر تشكيلة معتمدة من لابتوبات Precision Workstation - Dell - HP - Lenovo - حالة ممتازة وضمان معتمد</p>
-<div style="margin-bottom:12px;display:flex;gap:6px"><input id="search" placeholder="🔍 ابحث باسم اللاب..." oninput="render()" style="margin:0"><select id="filterAvail" onchange="render()" style="width:150px;margin:0"><option value="الكل">الكل</option><option value="متوفر">متوفر بس</option><option value="غير متوفر">غير متوفر بس</option></select></div>
+<div style="margin-bottom:12px;display:flex;gap:6px"><input <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:15px 0;">
+  <button onclick="filterBrand('all',this)" class="brand-btn">الكل</button>
+  <button onclick="filterBrand('h'+'p',this)" class="brand-btn">HP</button>
+  <button onclick="filterBrand('d'+'ell',this)" class="brand-btn">Dell</button>
+  <button onclick="filterBrand('l'+'enovo',this)" class="brand-btn">Lenovo</button>
+  <button onclick="filterBrand('asus',this)" class="brand-btn">Asus</button>
+  <button onclick="filterBrand('acer',this)" class="brand-btn">Acer</button>
+  <button onclick="filterBrand('toshiba',this)" class="brand-btn">Toshiba</button>
+  <button onclick="filterBrand('other',this)" class="brand-btn">موديلات أخرى</button>
+</div>
+<style>
+.brand-btn{ padding:10px 18px; border:1px solid #0a84ff; background:#fff; color:#0a84ff; border-radius:20px; font-weight:bold; cursor:pointer; }
+.brand-btn.active{ background:#0a84ff; color:#fff; }
+</style>id="search" placeholder="🔍 ابحث باسم اللاب..." oninput="render()" style="margin:0"><select id="filterAvail" onchange="render()" style="width:150px;margin:0"><option value="الكل">الكل</option><option value="متوفر">متوفر بس</option><option value="غير متوفر">غير متوفر بس</option></select></div>
 <div class="grid" id="grid"></div>
 </div>
 <div class="feats">
@@ -255,6 +268,22 @@ txt+="%0Aالإجمالي: "+total+" ج + شحن 250 ج";
 window.open("https://wa.me/201143533530?text="+txt);
 }
   function openImg(src){let b=document.getElementById('lightbox');if(!b){b=document.createElement('div');b.id='lightbox';b.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:999;display:flex;align-items:center;justify-content:center';b.onclick=()=>b.style.display='none';b.innerHTML='<img id="lightImg" style="max-width:95%;max-height:90%;border-radius:10px">';document.body.appendChild(b);}document.getElementById('lightImg').src=src;b.style.display='flex';}
+function filterBrand(brand, btn){
+  var cards = document.querySelectorAll('#grid > div');
+  var brands = ['h'+'p','d'+'ell','l'+'enovo','a'+'sus','a'+'cer','t'+'oshiba'];
+  cards.forEach(function(card){
+    var txt = card.innerText.toLowerCase();
+    if(brand === 'all'){ card.style.display = ''; return; }
+    if(brand === 'other'){
+      var found = brands.some(function(b){ return txt.includes(b); });
+      card.style.display = found ? 'none' : '';
+    } else {
+      card.style.display = txt.includes(brand) ? '' : 'none';
+    }
+  });
+  document.querySelectorAll('.brand-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  }
 </script>
 </body>
 </html>
