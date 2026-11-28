@@ -232,7 +232,7 @@ let qty=parseInt(document.getElementById("pQty").value) || 0;
 let avail=document.getElementById("pAvail").value;
 if(!n||!pr){alert("اكتب اسم اللاب والسعر");return;}
 if(!uploadedImg){alert("اختار صورة من موبايلك الأول 📷");return;}
-ref.push({name:n,desc:d,price:Number(pr),old:old?Number(old):"",badge:"جديد",img:uploadedImg,qty:qty,avail:avail,time:Date.now()});
+ref.push({name:n,desc:d,price:Number(pr),old:old?Number(old):"",badge:"جديد",img:uploadedImgs[0],imgs:uploadedImgs,qty:qty,avail:avail,time:Date.now()});
 document.getElementById("pName").value="";document.getElementById("pDesc").value="";document.getElementById("pPrice").value="";document.getElementById("pOldPrice").value="";document.getElementById("pQty").value="";uploadedImg="";document.getElementById("previewImg").style.display="none";
 alert("تمت إضافة اللاب ✅ - الكمية: "+qty+" - "+avail);
 }
