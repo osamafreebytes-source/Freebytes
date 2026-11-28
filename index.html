@@ -161,11 +161,7 @@ const ref = db.ref('products');
 let products = {}; // key -> product
 let cart=[];let isAdmin=false;let uploadedImgs=[];let uploadedImg=""
 
-let defaultProducts=[
-{name:"Dell Precision 5690",desc:"14 | Ultra 9 | 32GB RAM | RTX 2000 Ada",price:70000,old:75000,badge:"الأكثر طلباً",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",qty:5,avail:"متوفر"},
-{name:"Dell Precision 5690",desc:"16 | Ultra 9 | 64GB RAM | RTX 2000 Ada",price:110000,old:115000,badge:"الأعلى أداء",img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600",qty:3,avail:"متوفر"},
-{name:"Dell Precision 7770",desc:"17.3 | i5 12600HX | 32GB RAM | RTX A3000 12GB",price:52000,old:58000,badge:"الأفضل قيمة",img:"https://images.unsplash.com/photo-1544731612-bb96d98ee0bf?w=600",qty:2,avail:"متوفر"}
-];
+let defaultProducts=[];
 
 // أول مرة بس: لو الداتابيز فاضية حط ال 3 لابات الافتراضيين
 ref.once('value', snap=>{
