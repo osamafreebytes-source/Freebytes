@@ -89,7 +89,12 @@ input,select,textarea{width:100%;padding:13px;margin:5px 0;border:1px solid #333
 <button class="btn" onclick="checkPass()">دخول ✅</button>
 <div id="addPart" style="display:none">
 <input id="pName" placeholder="اسم اللاب - مثال: 【entity-Dell¦canonical_name=Dell】 Precision 5690">
-<input id="pDesc" placeholder="المواصفات - مثال: 14 | Ultra 9 | 32GB RAM | RTX 2000 Ada">
+<input id="pCpu" placeholder="البروسيسور - مثال: Core i7 13th">
+<input id="pRam" placeholder="الرام - مثال: 32GB">
+<input id="pStorage" placeholder="الهارد - مثال: 1TB SSD">
+<input id="pGpu" placeholder="كارت الشاشة - مثال: RTX 4060">
+<input id="pScreen" placeholder="الشاشة - مثال: 15.6 بوصة">
+<input id="pExtra" placeholder="اضافي - مثال: 14 انش / تاتش">
 <input id="pPrice" type="number" placeholder="السعر - مثال: 70000">
 <input id="pOldPrice" type="number" placeholder="السعر القديم قبل الخصم - اختياري">
 <input id="pQty" type="number" placeholder="الكمية - موجود منه كام قطعة؟ مثال: 5">
@@ -227,13 +232,13 @@ let p=document.getElementById("adminPass").value;
 if(p==="Free180"){isAdmin=true;render();document.getElementById("addPart").style.display="block";alert("أهلا يا أدمن ✅");}else{alert("الباسورد غلط");}
 }
 function addProduct(){
-let n=document.getElementById("pName").value;let d=document.getElementById("pDesc").value;let pr=document.getElementById("pPrice").value;let old=document.getElementById("pOldPrice").value;
+let n=document.getElementById("pName").value;let d=[["البروسيسور",document.getElementById("pCpu").value],["الرام",document.getElementById("pRam").value],["الهارد",document.getElementById("pStorage").value],["كارت الشاشة",document.getElementById("pGpu").value],["الشاشة",document.getElementById("pScreen").value],["اضافي",document.getElementById("pExtra").value]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | ");let pr=document.getElementById("pPrice").value;let old=document.getElementById("pOldPrice").value;
 let qty=parseInt(document.getElementById("pQty").value) || 0;
 let avail=document.getElementById("pAvail").value;
 if(!n||!pr){alert("اكتب اسم اللاب والسعر");return;}
 if(!uploadedImg){alert("اختار صورة من موبايلك الأول 📷");return;}
 ref.push({name:n,desc:d,price:Number(pr),old:old?Number(old):"",badge:"جديد",img:uploadedImgs[0],imgs:uploadedImgs,qty:qty,avail:avail,time:Date.now()});
-document.getElementById("pName").value="";document.getElementById("pDesc").value="";document.getElementById("pPrice").value="";document.getElementById("pOldPrice").value="";document.getElementById("pQty").value="";uploadedImg="";document.getElementById("previewImg").style.display="none";
+document.getElementById("pName").value="";document.getElementById("pCpu").value="";document.getElementById("pRam").value="";document.getElementById("pStorage").value="";document.getElementById("pGpu").value="";document.getElementById("pScreen").value="";document.getElementById("pExtra").value="";document.getElementById("pPrice").value="";document.getElementById("pOldPrice").value="";document.getElementById("pQty").value="";uploadedImg="";document.getElementById("previewImg").style.display="none";
 alert("تمت إضافة اللاب ✅ - الكمية: "+qty+" - "+avail);
 }
 function checkout(){
