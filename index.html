@@ -169,7 +169,7 @@ let qty = p.qty ?? 0;
 let avail = p.avail || "متوفر";
 let isOk = avail==="متوفر" && qty>0;
 let availText = !isOk ? "❌ غير متوفر" : "✅ متوفر";
-grid.innerHTML+=`<div class="card"><span class="badge">${p.badge||"جديد"}</span><img src="${p.img}"><div class="cardBody"><h3>${p.name}</h3><p>${p.desc}</p>
+grid.innerHTML+=`<div class="card"><span class="badge">${p.badge||"جديد"}</span><div style="display:flex;overflow-x:auto">${(p.imgs||[p.img]).map(im=>`<img src="${im}" style="min-width:100%">`).join('')}</div><div class="cardBody">h3>${p.name}</h3><p>${p.desc}</p>
 <div class="qtyRow"><span class="qtyBadge">📦 الكمية: ${qty} قطعة</span><span class="${isOk?'availOk':'availNo'}">${availText}</span></div>
 <div class="price">${Number(p.price).toLocaleString()} جنيه<small>${p.old?`السعر القديم ${Number(p.old).toLocaleString()} جنيه`:""}</small></div>
 <button class="waBtn" ${!isOk?'disabled':''} onclick="orderOne('${key}')">${!isOk?'غير متوفر حاليا ❌':'طلب عبر واتساب 📲 01143533530'}</button>
