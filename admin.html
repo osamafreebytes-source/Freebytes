@@ -1,44 +1,69 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مدير الفيديو - FreeBytes</title>
-<style>body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px}input,button{padding:12px;border-radius:10px;border:none;margin:10px;width:90%;max-width:400px}button{background:#FFD700;font-weight:bold}video{width:100%;max-width:400px;border-radius:12px;margin-top:15px}.box{background:#222;padding:15px;border-radius:15px}</style>
+<style>body{background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:20px}input,button{width:92%;padding:13px;margin:8px;border-radius:10px;border:0;font-size:16px}button{background:#22c55e;color:#fff;font-weight:bold}video{width:92%;margin-top:10px}</style>
 </head>
 <body>
 <h2>🎬 مدير فيديو اليوم</h2>
-<div id="login" class="box">
-  <p>دخل الباسورد</p>
-  <input type="password" id="pass" placeholder="الباسورد">
-  <br><button onclick="check()">دخول</button>
+<div id="login">
+<p>دخل الباسورد</p>
+<input type="password" id="pass" placeholder="الباسورد">
+<button onclick="check()">دخول</button>
 </div>
-
-<div id="panel" class="box" style="display:none">
-  <p>✅ انت دلوقتي المدير</p>
-  <p>اختار الفيديو الجديد، القديم هيتمسح لوحده</p>
-  <input type="file" id="vid" accept="video/*">
-  <br><video id="preview" controls></video>
-  <br><button onclick="save()">💾 احفظ الفيديو الجديد</button>
-  <p id="msg"></p>
-  <p style="font-size:13px;color:#aaa">بعد ما تدوس حفظ، الفيديو الجديد هيتخزن، وافتح التطبيق هتلاقيه اتغير.<br>ملحوظة: عشان يبان لكل الزباين، هنربطه بالسحابة في الخطوة اللي بعد دي.</p>
+<div id="panel" style="display:none">
+<p>✅ انت المدير دلوقتي</p>
+<input type="password" id="token" placeholder="الصق التوكن هنا مرة واحدة - بيبدأ بـ ghp_">
+<input type="text" id="repo" placeholder="اسم الريبو - مثال: freebytes">
+<p>اختار الفيديو الجديد:</p>
+<input type="file" id="vid" accept="video/*">
+<video id="preview" controls></video><br>
+<button onclick="save()">💾 حفظ الفيديو الجديد للكل</button>
+<p id="msg"></p>
+<p style="font-size:13px;color:#aaa">التوكن واسم الريبو هيتحفظوا عندك مرة واحدة، بعد كده كل يوم هتختار الفيديو وتدوس حفظ بس.</p>
 </div>
-
 <script>
+let savedToken = localStorage.getItem('fb_token');
+let savedRepo = localStorage.getItem('fb_repo');
+if(savedToken) document.getElementById('token').value = savedToken;
+if(savedRepo) document.getElementById('repo').value = savedRepo;
 function check(){
   if(document.getElementById('pass').value === 'Free180'){
     document.getElementById('login').style.display='none';
     document.getElementById('panel').style.display='block';
-  } else { alert('الباسورد غلط'); }
+  } else alert('الباسورد غلط');
 }
-document.getElementById('vid').addEventListener('change', function(e){
+document.getElementById('vid').addEventListener('change', e=>{
   let f = e.target.files[0];
   if(f) document.getElementById('preview').src = URL.createObjectURL(f);
 });
-function save(){
+async function save(){
+  let token = document.getElementById('token').value.trim();
+  let repo = document.getElementById('repo').value.trim();
   let f = document.getElementById('vid').files[0];
-  if(!f){ alert('اختار فيديو الأول'); return; }
-  document.getElementById('msg').innerText = 'تم حفظ الفيديو الجديد ✅ ارجع للتطبيق وهتلاقيه اتغير';
-  // هنا هنربط التخزين السحابي بعد ما تعمل حساب Supabase
-  localStorage.setItem('video-day-updated', new Date().toString());
+  if(!token) return alert('حط التوكن الأول');
+  if(!repo) return alert('حط اسم الريبو الأول');
+  if(!f) return alert('اختار الفيديو الأول');
+  localStorage.setItem('fb_token', token);
+  localStorage.setItem('fb_repo', repo);
+  document.getElementById('msg').innerText = 'جاري الرفع... استنى متقفلهاش';
+  let owner = 'osamafreebytes-source';
+  let api = `https://api.github.com/repos/${owner}/${repo}/contents/video.mp4`;
+  let res = await fetch(api, {headers:{Authorization:'Bearer '+token}});
+  let data = await res.json();
+  let sha = data.sha || undefined;
+  let base64 = await new Promise(r=>{
+    let reader = new FileReader();
+    reader.onload = ()=> r(reader.result.split(',')[1]);
+    reader.readAsDataURL(f);
+  });
+  let up = await fetch(api, {
+    method:'PUT',
+    headers:{Authorization:'Bearer '+token, 'Content-Type':'application/json'},
+    body: JSON.stringify({message:'تحديث فيديو اليوم', content: base64, sha: sha})
+  });
+  if(up.ok) document.getElementById('msg').innerText = '✅ تم! الفيديو اتغير عند كل الناس';
+  else document.getElementById('msg').innerText = '❌ حصل خطأ، اتأكد من التوكن واسم الريبو';
 }
 </script>
 </body>
