@@ -269,16 +269,19 @@ function checkPass(){
 let p=document.getElementById("adminPass").value;
 if(p==="Free180"){isAdmin=true;render();document.getElementById("addPart").style.display="block";alert("أهلا يا أدمن ✅");}else{alert("الباسورد غلط");}
 }
+  let editKey = null;
 function addProduct(){
 let n=document.getElementById("pName").value;let d=[["البروسيسور",document.getElementById("pCpu").value],["الرام",document.getElementById("pRam").value],["الهارد",document.getElementById("pStorage").value],["كارت الشاشة",document.getElementById("pGpu").value],["الشاشة",document.getElementById("pScreen").value],["اضافي",document.getElementById("pExtra").value]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join(" | ");let pr=document.getElementById("pPrice").value;let old=document.getElementById("pOldPrice").value;
 let qty=parseInt(document.getElementById("pQty").value) || 0;
 let avail=document.getElementById("pAvail").value;
 if(!n||!pr){alert("اكتب اسم اللاب والسعر");return;}
-if(!uploadedImg){alert("اختار صورة من موبايلك الأول 📷");return;}
-ref.push({name:n,desc:d,price:Number(pr),old:old?Number(old):"",badge:"جديد",img:uploadedImgs[0],imgs:uploadedImgs,qty:qty,avail:avail,time:Date.now()});
+if(!uploadedImg && !editKey){alert("اختار صورة من موبايلك الأول")}
+let data={name:n,desc:d,price:Number(pr),old:old?Number(old):"",badge:"جديد",img:uploadedImgs[0],imgs:uploadedImgs,qty:qty,avail:avail};if(editKey){ref.child(editKey).update(data);}else{data.time=Date.now();ref.push(data);}
 document.getElementById("pName").value="";document.getElementById("pCpu").value="";document.getElementById("pRam").value="";document.getElementById("pStorage").value="";document.getElementById("pGpu").value="";document.getElementById("pScreen").value="";document.getElementById("pExtra").value="";document.getElementById("pPrice").value="";document.getElementById("pOldPrice").value="";document.getElementById("pQty").value="";uploadedImg="";document.getElementById("previewImg").style.display="none";
-alert("تمت إضافة اللاب ✅ - الكمية: "+qty+" - "+avail);
-}
+alert(editKey?"EDITED OK":"ADDED OK");editKey=null;
+}function editProduct(key){ref.child(key).once('value',snap=>{let p=snap.val();if(!p)return;function getPart(label){let a=(p.desc||"").split(" | ");for(let x of a){if(x.startsWith(label))return x.split(": ")[1]||"";}return "";}document.getElementById("pName").value=p.name||"";document.getElementById("pCpu").value=getPart("البروسيسور");document.getElementById("pRam").value=getPart("الرام");document.getElementById("pStorage").value=getPart("الهارد");document.getElementById("pGpu").value=getPart("كارت الشاشة");document.getElementById("pScreen").value=getPart("الشاشة");document.getElementById("pExtra").value=getPart("اضافي");document.getElementById("pPrice").value=p.price||"";document.getElementById("pOldPrice").value=p.old||"";document.getElementById("pQty").value=p.qty||"";document.getElementById("pAvail").value=p.avail||"";uploadedImgs=p.imgs||[p.img];uploadedImg=p.img;editKey=key;alert("EDIT MODE");});}
+function loadEditList(){let old=document.getElementById("editSelect");if(!old){old=document.createElement("select");old.id="editSelect";old.style.cssText="width:100%;padding:10px;margin-bottom:10px;border-radius:8px;";old.innerHTML='<option value="">-- EDIT LAPTOP --</option>';old.onchange=function(){if(this.value) editProduct(this.value);};let f=document.getElementById("pName");f.parentNode.insertBefore(old,f);}ref.once('value',snap=>{old.innerHTML='<option value="">-- EDIT LAPTOP --</option>';snap.forEach(c=>{let o=document.createElement("option");o.value=c.key;o.textContent=c.val().name;old.appendChild(o);});});}
+setTimeout(loadEditList,1000);
 function checkout(){
 let n=document.getElementById("name").value;let ph=document.getElementById("phone").value;let ad=document.getElementById("address").value;let pay=document.getElementById("pay").value;
 if(!n||!ph||!ad){alert("اكتب اسمك ورقمك وعنوانك");return;}
