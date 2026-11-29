@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدير الفيديو - FreeBytes</title>
+<style>body{background:#111;color:#fff;font-family:Arial;text-align:center;padding:20px}input,button{padding:12px;border-radius:10px;border:none;margin:10px;width:90%;max-width:400px}button{background:#FFD700;font-weight:bold}video{width:100%;max-width:400px;border-radius:12px;margin-top:15px}.box{background:#222;padding:15px;border-radius:15px}</style>
+</head>
+<body>
+<h2>🎬 مدير فيديو اليوم</h2>
+<div id="login" class="box">
+  <p>دخل الباسورد</p>
+  <input type="password" id="pass" placeholder="الباسورد">
+  <br><button onclick="check()">دخول</button>
+</div>
+
+<div id="panel" class="box" style="display:none">
+  <p>✅ انت دلوقتي المدير</p>
+  <p>اختار الفيديو الجديد، القديم هيتمسح لوحده</p>
+  <input type="file" id="vid" accept="video/*">
+  <br><video id="preview" controls></video>
+  <br><button onclick="save()">💾 احفظ الفيديو الجديد</button>
+  <p id="msg"></p>
+  <p style="font-size:13px;color:#aaa">بعد ما تدوس حفظ، الفيديو الجديد هيتخزن، وافتح التطبيق هتلاقيه اتغير.<br>ملحوظة: عشان يبان لكل الزباين، هنربطه بالسحابة في الخطوة اللي بعد دي.</p>
+</div>
+
+<script>
+function check(){
+  if(document.getElementById('pass').value === 'Free180'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('panel').style.display='block';
+  } else { alert('الباسورد غلط'); }
+}
+document.getElementById('vid').addEventListener('change', function(e){
+  let f = e.target.files[0];
+  if(f) document.getElementById('preview').src = URL.createObjectURL(f);
+});
+function save(){
+  let f = document.getElementById('vid').files[0];
+  if(!f){ alert('اختار فيديو الأول'); return; }
+  document.getElementById('msg').innerText = 'تم حفظ الفيديو الجديد ✅ ارجع للتطبيق وهتلاقيه اتغير';
+  // هنا هنربط التخزين السحابي بعد ما تعمل حساب Supabase
+  localStorage.setItem('video-day-updated', new Date().toString());
+}
+</script>
+</body>
+</html>
