@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://freebytes.vercel.app/sitemap.xml
