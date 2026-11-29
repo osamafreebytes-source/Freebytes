@@ -212,7 +212,7 @@ let qty = p.qty ?? 0;
 let avail = p.avail || "متوفر";
 let isOk = avail==="متوفر" && qty>0;
 let availText = !isOk ? "❌ غير متوفر" : "✅ متوفر";
-grid.innerHTML+=`<div class="card"><span class="badge">${p.badge||"جديد"}</span><div style="display:flex;overflow-x:auto">${(p.imgs||[p.img]).map(im=>`<img src="${im}" style="min-width:100%;cursor:pointer" onclick="openImg('${im}')">`).join('')}</div><div class="cardBody"><h3>${p.name}</h3><p>${p.desc}</p>
+grid.innerHTML+=`<div class="card"><span class="badge">${p.badge||"جديد"}</span><div style="display:flex;overflow-x:auto">${(p.imgs||[p.img]).map(im=>`<img src="${im}" style="min-width:100%;cursor:pointer" onclick="openImg('${im}')">`).join('')}</div><div class="cardBody"><h3>${p.name}</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:right;direction:rtl;margin:8px 0;font-size:13px;">${(p.desc||'').split('|').map(s=>`<div style="background:#1f1f1f;border:1px solid #333;border-radius:10px;padding:8px 10px;">${s.trim()}</div>`).join('')}</div>
 <div class="qtyRow"><span class="qtyBadge">📦 الكمية: ${qty} قطعة</span><span class="${isOk?'availOk':'availNo'}">${availText}</span></div>
 <div class="price">${Number(p.price).toLocaleString()} جنيه<small>${p.old?`السعر القديم ${Number(p.old).toLocaleString()} جنيه`:""}</small></div>
 <button class="waBtn" ${!isOk?'disabled':''} onclick="orderOne('${key}')">${!isOk?'غير متوفر حاليا ❌':'طلب عبر واتساب 📲 01143533530'}</button>
